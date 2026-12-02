@@ -33,9 +33,9 @@
   };
 
   const LEVELS = [
-    { id: 1, name: 'Fundamentals', blurb: 'Using the glass, staying together as a pair, and safe shot choices.' },
-    { id: 2, name: 'Tactics', blurb: 'Bandeja, chiquita, middle balls and finishing the point.' },
-    { id: 3, name: 'Advanced', blurb: 'The víbora, defending smashes and attacking with the bajada.' },
+    { id: 1, name: 'Fundamentals', blurb: 'Serving, using the glass, staying together as a pair, and safe shot choices.' },
+    { id: 2, name: 'Tactics', blurb: 'Bandeja, chiquita, moving with the ball, and punishing out-of-position opponents.' },
+    { id: 3, name: 'Advanced', blurb: 'Víbora, bajada, the switch, the contra-pared and playing from outside the court.' },
   ];
 
   const SCENARIOS = [
@@ -43,6 +43,7 @@
     {
       id: 'lob-over-you',
       level: 1,
+      rally: { players: { you: [7.3, 14.6], partner: [2.6, 14.6] }, shots: [{ path: [[7.3, 14.6], [2.7, 3.3, 'b'], [2.5, 1.8]], h: 'mid', players: { you: [7.5, 13.0], partner: [2.5, 13.0] } }] },
       title: 'Lobbed at the net',
       setup: 'You and your partner are at the net. The opponent on the left sends a high, deep lob over your head. It will land near the back of your side.',
       scene: {
@@ -102,6 +103,7 @@
     {
       id: 'out-ball',
       level: 1,
+      rally: { shots: [{ path: [[7.5, 12.8], [2.8, 3.6, 'b'], [2.5, 1.6]], h: 'mid' }] },
       title: 'In or out?',
       setup: 'You are both at the net. The opponent at the back on the left hits a hard, flat ball. It is still rising as it passes you at shoulder height.',
       scene: {
@@ -172,6 +174,7 @@
     {
       id: 'partner-lobbed',
       level: 1,
+      rally: { shots: [{ path: [[2.5, 12.8], [7.2, 3.4, 'b'], [7.5, 1.8]], h: 'mid' }] },
       title: 'Your partner is lobbed',
       setup: 'You are both at the net. The opponent on the right lobs over your partner on the left. It is too high and deep for your partner to smash.',
       scene: {
@@ -206,6 +209,7 @@
     {
       id: 'volley-both-back',
       level: 1,
+      rally: { players: { opp2: [7.2, 2.6] }, shots: [{ path: [[7.5, 12.8], [7.3, 3.4, 'b'], [7.5, 1.6]], h: 'mid', players: { opp2: [7.5, 1.6] } }] },
       title: 'An easy volley',
       setup: 'You are both at the net and both opponents are at the back. The opponent on the right hits a slow, mid-height ball towards you.',
       scene: {
@@ -250,6 +254,7 @@
     {
       id: 'bandeja',
       level: 2,
+      rally: { shots: [{ path: [[2.5, 12.8], [2.8, 3.0, 'b'], [2.5, 1.6]], h: 'mid' }] },
       title: 'The bandeja',
       setup: 'You are at the net on the right. An opponent at the back plays a lob that isn\'t very deep. It will come down around your service line.',
       scene: {
@@ -294,6 +299,7 @@
     {
       id: 'chiquita',
       level: 2,
+      rally: { players: { opp1: [2.7, 5.2], opp2: [7.3, 5.4] }, shots: [{ path: [[2.5, 18.4], [2.5, 7.2]], h: 'low', players: { opp1: [2.5, 7.2], opp2: [7.5, 7.2] } }] },
       title: 'Winning back the net',
       setup: 'Both opponents are at the net and you are both at the back. A ball comes to you on the right after bouncing, at about knee height.',
       scene: {
@@ -339,6 +345,7 @@
     {
       id: 'middle-ball',
       level: 2,
+      rally: { shots: [{ path: [[2.5, 12.8], [7.2, 3.0, 'b'], [7.5, 1.6]], h: 'mid' }] },
       title: 'Down the middle',
       setup: 'You are both at the net: you on the right, your partner on the left. You are both right-handed. An opponent hits a ball straight down the middle, between you.',
       scene: {
@@ -382,6 +389,7 @@
     {
       id: 'smash-finish',
       level: 2,
+      rally: { shots: [{ path: [[7.5, 12.8], [7.0, 3.4, 'b'], [7.5, 1.6]], h: 'mid' }] },
       title: 'A short lob: finish it',
       setup: 'You are at the net. An opponent at the back tries a lob, but it is short and high. It will come down near the net, in front of you.',
       scene: {
@@ -426,6 +434,7 @@
     {
       id: 'vibora',
       level: 3,
+      rally: { shots: [{ path: [[7.5, 12.8], [7.2, 3.0, 'b'], [7.5, 1.6]], h: 'mid' }] },
       title: 'The víbora',
       setup: 'This time you are playing on the left at the net. An opponent lobs over your right shoulder at medium depth. You have time to get into position.',
       scene: {
@@ -469,6 +478,7 @@
     {
       id: 'defend-smash',
       level: 3,
+      rally: { players: { you: [7.4, 18.4] }, shots: [{ path: [[7.4, 18.4], [7.5, 8.2]], h: 'high', players: { you: [7.5, 17.6] } }] },
       title: 'Defending a smash',
       setup: 'You are at the back on the right. An opponent at the net smashes hard and flat. The ball will bounce in front of you, then fly up off the back glass.',
       scene: {
@@ -516,6 +526,7 @@
     {
       id: 'bajada',
       level: 3,
+      rally: { players: { you: [7.4, 16.0] }, shots: [{ path: [[2.5, 17.4], [2.5, 7.2]], h: 'low' }] },
       title: 'The bajada',
       setup: 'You are at the back on the right. An opponent\'s lob was a little too long: it bounced deep and is coming high off the back glass, which gives you time.',
       scene: {
@@ -556,6 +567,341 @@
         },
       ],
       tip: 'A high, slow rebound off the back glass is an attacking chance: play a bajada at their feet and move up.',
+    },
+
+    // ================================================================ PHASE 2 ADDITIONS
+    // ---------------------------------------------------------------- LEVEL 1
+    {
+      id: 'serve',
+      level: 1,
+      title: 'Your serve',
+      setup: 'It is your serve, from the right side of your court. Your partner waits at the net on the left. The receiver is diagonally opposite you.',
+      rally: { players: { you: [7.2, 18.9] } },
+      scene: {
+        players: { you: [7.2, 19.4], partner: P.partnerNet, opp1: [2.4, 1.6], opp2: P.oppRNet },
+        ball: { pos: [7.0, 19.0], h: 'low' },
+      },
+      steps: [
+        {
+          type: 'choice', label: 'The rules',
+          prompt: 'How do you have to serve?',
+          options: [
+            { text: 'Bounce the ball, then hit it underarm at or below waist height', rating: 'best', feedback: 'Correct. Bounce the ball behind your service line, then hit it at or below waist height, diagonally into the opponent\'s service box.' },
+            { text: 'Throw it up and hit it overhead, like in tennis', rating: 'bad', feedback: 'Not allowed. Overhead serves are illegal in padel. The serve is underarm and hit at or below waist height after a bounce.' },
+            { text: 'Drop it and hit it before it bounces', rating: 'bad', feedback: 'The ball has to bounce on the ground behind the service line before you hit the serve.' },
+          ],
+        },
+        {
+          type: 'aim', label: 'Where to serve', hitter: 'you',
+          context: 'The serve must land in the box diagonally opposite you: on the left as you look at it, between the net and their service line.',
+          prompt: 'Tap where your serve should land.',
+          best: ['mid-L'], ok: ['mid-M'],
+          feedback: {
+            best: 'Deep in the box, close to the side glass. The ball comes off the glass into the receiver\'s body, which makes a strong return difficult.',
+            ok: 'Down the centre, towards the T, is a good target too. Just be careful, because half of this area is the wrong box.',
+            bad: 'That is either a fault or an easy serve. It must land in the diagonal box (on the left), and a short serve just sits up to be attacked.',
+          },
+        },
+        {
+          type: 'move', label: 'Where to move',
+          prompt: 'You have served. Tap where you should go.',
+          best: ['net-R'], ok: ['mid-R'],
+          feedback: {
+            best: 'Yes. Follow your serve to the net, so your team takes the net together.',
+            ok: 'Keep going all the way to the volley position. If you stop in no-man\'s land, the return will land at your feet.',
+            bad: 'After serving, move forward to the net on your side. That is the big advantage of serving in padel.',
+          },
+        },
+      ],
+      tip: 'Serve underarm after a bounce, deep into the diagonal box towards the glass, then follow it to the net.',
+    },
+
+    {
+      id: 'side-glass',
+      level: 1,
+      title: 'Off the side glass',
+      setup: 'You are both at the back and the opponents are at the net. An opponent volleys cross-court. The ball bounces in your court on the right and is heading for the side glass.',
+      rally: { players: { opp1: [2.7, 6.0], opp2: [7.3, 6.2] }, shots: [{ path: [[2.5, 18.4], [2.5, 7.2]], h: 'low', players: { opp1: [2.5, 7.2], opp2: [7.5, 7.2] } }] },
+      scene: {
+        players: { you: [7.2, 18.2], partner: [2.5, 18.4], opp1: P.oppLNet, opp2: P.oppRNet },
+        ball: { pos: [9.1, 15.6], h: 'low', trail: [[2.5, 7.2], [8.4, 14.6], [9.1, 15.6]], predict: [[9.1, 15.6], [10, 16.8], [8.2, 18.3]], bounces: [[8.4, 14.6]] },
+      },
+      steps: [
+        {
+          type: 'choice', label: 'Hit or leave?',
+          prompt: 'What do you do?',
+          options: [
+            { text: 'Rush forward and hit it before it reaches the side glass', rating: 'ok', feedback: 'Possible, but you would be hitting on the run with very little angle. Letting it come off the glass gives you more time.' },
+            { text: 'Let it hit the side glass, then play it as it comes back out', rating: 'best', feedback: 'Correct. The side glass slows the ball and sends it back towards the middle. Wait for it, stay side-on, and play it as it comes out.' },
+            { text: 'Leave it, because it has hit the wall so it is out', rating: 'bad', feedback: 'It bounced in the court first, so it is still in play. A ball is only out if it hits a wall before bouncing.' },
+          ],
+        },
+        {
+          type: 'move', label: 'Where to move',
+          prompt: 'The ball comes off the side glass towards the back right. Tap where you should be to play it.',
+          best: ['back-R'], ok: ['mid-R', 'back-M'],
+          feedback: {
+            best: 'Good. Stay behind the ball and give it space to come off the glass towards you.',
+            ok: 'Close, but give the ball more room. It is coming back towards the back right corner, so get behind it.',
+            bad: 'The ball comes off the side glass towards the back right of your court. Get behind it.',
+          },
+        },
+        {
+          type: 'choice', label: 'Which shot?',
+          scene: { ball: { pos: [8.2, 18.3], h: 'mid', trail: [[8.4, 14.6], [10, 16.8], [8.2, 18.3]], bounces: [[8.4, 14.6]] } },
+          context: 'The ball comes off the glass at a comfortable height. Both opponents are still at the net.',
+          prompt: 'Which shot do you play?',
+          options: [
+            { text: 'A deep lob over the opponents', rating: 'best', feedback: 'Yes. Against two net players, a deep lob pushes them back and lets your team move up.' },
+            { text: 'A soft, low ball at their feet', rating: 'ok', feedback: 'Good if you can keep it really low. From deep in the corner a lob is the safer choice.' },
+            { text: 'A hard drive between them', rating: 'bad', feedback: 'Hard balls to players at the net just come straight back.' },
+          ],
+        },
+      ],
+      tip: 'If the ball has bounced first, the walls are on your side: let it come off the glass and play it as it comes out.',
+    },
+
+    // ---------------------------------------------------------------- LEVEL 2
+    {
+      id: 'shift-with-ball',
+      level: 2,
+      title: 'Move with the ball',
+      setup: 'You are both at the net: your partner on the left, you on the right. Your partner\'s volley has pushed an opponent deep into the corner on the left, close to the side glass.',
+      rally: { shots: [{ path: [[2.5, 12.8], [1.4, 3.4, 'b'], [1.6, 1.6]], h: 'mid', players: { opp1: [1.6, 1.6] } }] },
+      scene: {
+        players: { you: P.youNet, partner: P.partnerNet, opp1: [1.6, 1.6], opp2: [7.0, 2.0] },
+        ball: { pos: [1.6, 1.6], h: 'mid' },
+      },
+      steps: [
+        {
+          type: 'move', label: 'Where to move',
+          prompt: 'Before the opponent hits, tap where you should move to.',
+          best: ['net-M'], ok: ['net-R'],
+          after: { players: { partner: [2.0, 12.6] } },
+          feedback: {
+            best: 'Exactly. As a team you shift towards the side the ball is on. Your partner covers the line and you close the middle, which is the most common target.',
+            ok: 'You are at the net, which is good, but you are leaving a gap in the middle. Shift across towards the ball\'s side.',
+            bad: 'Stay at the net, but slide across towards the middle so you and your partner move together with the ball.',
+          },
+        },
+        {
+          type: 'choice', label: 'Who covers what?',
+          prompt: 'Now that you have both shifted, who covers what?',
+          options: [
+            { text: 'Your partner covers the line, you cover the middle', rating: 'best', feedback: 'Right. The player on the ball side covers the line, and the other player closes the middle. That leaves only a very difficult cross-court angle open.' },
+            { text: 'You both cover the middle', rating: 'bad', feedback: 'That leaves the line on the left wide open for an easy pass.' },
+            { text: 'You cover your own line on the right', rating: 'bad', feedback: 'From the far corner, a ball down your line has to cross the whole court, so it is the least likely shot. The middle and your partner\'s line are the threats.' },
+          ],
+        },
+      ],
+      tip: 'Move with the ball as if you were tied together with a rope: the ball-side player covers the line, the other closes the middle.',
+    },
+
+    {
+      id: 'split-opponents',
+      level: 2,
+      title: 'One up, one back',
+      setup: 'You are at the net on the right. The opponents are split: one is at the net, the other is stuck in no-man\'s land in the middle of their half. The ball comes to you at a good volley height.',
+      rally: { players: { opp2: [7.4, 2.2] }, shots: [{ path: [[7.5, 12.8], [7.2, 3.6, 'b'], [7.0, 5.2]], h: 'mid', players: { opp2: [7.0, 5.2] } }] },
+      scene: {
+        players: { you: P.youNet, partner: P.partnerNet, opp1: P.oppLNet, opp2: [7.0, 5.2] },
+        ball: { pos: [7.0, 12.2], h: 'mid', trail: [[7.0, 5.2], [7.0, 12.2]] },
+      },
+      steps: [
+        {
+          type: 'aim', label: 'Where to hit', hitter: 'you',
+          prompt: 'Tap where your volley should land.',
+          best: ['mid-R', 'mid-M'], ok: ['back-L', 'net-R'],
+          feedback: {
+            best: 'Yes: at the feet of the player stuck in no-man\'s land, or through the gap between the two of them. They are out of position, so make them pay.',
+            ok: 'That can work, but the player stuck in the middle of the court is the weak spot. Aim at their feet.',
+            bad: 'Hitting near the net player gives them an easy volley. Attack the player stuck in no-man\'s land.',
+          },
+        },
+        {
+          type: 'move', label: 'Where to move',
+          prompt: 'Tap where you should be for the next ball.',
+          best: ['net-R'], ok: ['net-M'],
+          feedback: {
+            best: 'Stay at the net on your side and get ready to finish the point.',
+            ok: 'Stay at the net, but keep your own side covered.',
+            bad: 'Keep the net! You are on top in this point.',
+          },
+        },
+      ],
+      tip: 'When the opponents split, attack the player in no-man\'s land, at their feet.',
+    },
+
+    {
+      id: 'lob-net-huggers',
+      level: 2,
+      title: 'Too close to the net',
+      setup: 'You are both at the back. The opponents have crept right up to the net, waiting to volley. The ball comes to you on the right at a comfortable height.',
+      rally: { players: { opp1: [2.5, 7.0], opp2: [7.5, 7.0] }, shots: [{ path: [[2.5, 18.5], [2.5, 8.6]], h: 'low', players: { opp1: [2.5, 8.6], opp2: [7.5, 8.8] } }] },
+      scene: {
+        players: { you: [7.5, 18.3], partner: [2.5, 18.5], opp1: [2.5, 8.6], opp2: [7.5, 8.8] },
+        ball: { pos: [7.2, 17.4], h: 'mid', trail: [[2.5, 8.6], [6.8, 15.6], [7.2, 17.4]], bounces: [[6.8, 15.6]] },
+      },
+      steps: [
+        {
+          type: 'choice', label: 'Which shot?',
+          prompt: 'Which shot do you play?',
+          options: [
+            { text: 'A lob over them', rating: 'best', feedback: 'Yes. Players this close to the net are very hard to beat with low balls, but they are exposed over the top. A lob forces them to turn and run.' },
+            { text: 'A soft chiquita at their feet', rating: 'ok', feedback: 'Very hard to keep low enough when they are this close. They will reach it early and volley it down.' },
+            { text: 'A hard drive at them', rating: 'bad', feedback: 'At this distance they will block it straight back at your feet.' },
+          ],
+        },
+        {
+          type: 'aim', label: 'Where to hit', hitter: 'you',
+          prompt: 'Tap where your lob should land.',
+          best: ['back-L', 'back-M', 'back-R'], ok: ['mid-L', 'mid-M', 'mid-R'],
+          feedback: {
+            best: 'Deep over the top. They have to retreat all the way to the back.',
+            ok: 'It gets over them, but deeper is safer. They can still back-pedal and smash a lob of medium depth.',
+            bad: 'That lands right in front of them!',
+          },
+        },
+        {
+          type: 'move', label: 'Where to move',
+          prompt: 'Your lob sails over them. Tap where you should go now.',
+          best: ['net-R'], ok: ['mid-R'],
+          after: { players: { partner: P.partnerNet } },
+          feedback: {
+            best: 'Exactly. Take the net from them while they chase the lob.',
+            ok: 'Keep going, all the way to the volley position.',
+            bad: 'This is the moment to take the net. Move up together.',
+          },
+        },
+      ],
+      tip: 'If the opponents hug the net, go over them with a deep lob, then take the net.',
+    },
+
+    // ---------------------------------------------------------------- LEVEL 3
+    {
+      id: 'cambio',
+      level: 3,
+      title: 'Switch! (the cambio)',
+      setup: 'You are both at the net. A lob goes over your partner on the left, deep into the corner. Your partner is slow to turn, and you have the better angle to chase it.',
+      rally: { shots: [{ path: [[2.5, 12.8], [7.2, 3.4, 'b'], [7.5, 1.8]], h: 'mid' }] },
+      scene: {
+        players: { you: P.youNet, partner: P.partnerNet, opp1: P.oppLBack, opp2: [7.5, 1.8] },
+        ball: { pos: [2.4, 14.2], h: 'high', trail: [[7.5, 1.8], [2.4, 14.2]], predict: [[2.4, 14.2], [1.8, 18.6], [1.6, 20]], bounces: [[1.8, 18.6]] },
+      },
+      steps: [
+        {
+          type: 'choice', label: 'What now?',
+          prompt: 'What do you do?',
+          options: [
+            { text: 'Run diagonally behind your partner to chase it, and call "switch!"', rating: 'best', feedback: 'Correct: the cambio. From your side you run diagonally and get a better view of the ball, while your partner crosses over to cover your side. Always call it.' },
+            { text: 'Leave it for your partner, because it is their side', rating: 'ok', feedback: 'That is the default, but here you have the better angle and your partner is slow to turn. Talk to each other and switch.' },
+            { text: 'Both of you run back towards the ball', rating: 'bad', feedback: 'Then nobody covers the right side. One player chases, the other switches.' },
+          ],
+        },
+        {
+          type: 'move', label: 'Where to move',
+          prompt: 'Tap where you should go to play the lob.',
+          best: ['back-L'], ok: ['back-M'],
+          after: { players: { partner: [7.6, 17.6] } },
+          feedback: {
+            best: 'Yes. Get into the corner behind where your partner was, ready to play the ball off the glass. Your partner crosses over to the right.',
+            ok: 'Nearly. The ball is heading into the back left corner, so get right behind it.',
+            bad: 'The lob is going deep into the back left corner. That is where you need to be.',
+          },
+        },
+        {
+          type: 'choice', label: 'After the switch',
+          context: 'You are now on the left and your partner is on the right.',
+          prompt: 'You lob back deep. What next?',
+          options: [
+            { text: 'Stay on your new sides until the point ends', rating: 'best', feedback: 'Right. Stay on your new sides until the point ends (or until there is a calm moment to switch back). Swapping back mid-rally causes confusion.' },
+            { text: 'Sprint straight back to your usual sides', rating: 'bad', feedback: 'Then you cross paths in the middle of the point and leave gaps. Stay on your new sides.' },
+            { text: 'Both of you stand in the middle', rating: 'bad', feedback: 'That leaves both lines wide open.' },
+          ],
+        },
+      ],
+      tip: 'If you have the better angle, chase the lob diagonally and call "switch!". Your partner crosses over to cover your side.',
+    },
+
+    {
+      id: 'contra-pared',
+      level: 3,
+      title: 'The contra-pared',
+      setup: 'You are at the back on the right. A fast ball bounced deep and has passed you, low and close to your back glass. You cannot turn to hit it towards the net.',
+      rally: { players: { you: [7.2, 16.8] }, shots: [{ path: [[2.5, 17.8], [2.5, 7.2]], h: 'low' }] },
+      scene: {
+        players: { you: [7.0, 17.6], partner: [2.5, 17.8], opp1: P.oppLNet, opp2: P.oppRNet },
+        ball: { pos: [7.8, 19.4], h: 'low', trail: [[2.5, 7.2], [7.6, 17.2], [7.8, 19.4]], bounces: [[7.6, 17.2]] },
+      },
+      steps: [
+        {
+          type: 'choice', label: 'Hit or leave?',
+          prompt: 'What can you do?',
+          options: [
+            { text: 'Hit it into your own back glass so it rebounds over the net', rating: 'best', feedback: 'Correct! The contra-pared is legal: you can hit the ball into your own glass, as long as it then goes over the net without touching the ground again. It is a last-resort escape.' },
+            { text: 'Let it go, because there is nothing you can do', rating: 'bad', feedback: 'Not in padel! You can play it into your own back glass and keep the point alive.' },
+            { text: 'Wait for it to come back off the glass', rating: 'ok', feedback: 'Only if it has enough pace to come back out. Low, slow balls often die in the corner.' },
+          ],
+        },
+        {
+          type: 'move', label: 'Where to move',
+          context: 'Your contra-pared floats over the net. It is a weak ball and both opponents are at the net.',
+          prompt: 'Tap where you should be for their reply.',
+          best: ['back-R'], ok: ['back-M'],
+          feedback: {
+            best: 'Right. A contra-pared is a defensive escape, so expect an attack. Stay back on your side, ready to defend.',
+            ok: 'Stay back, but cover your own side. Your partner has the left.',
+            bad: 'Don\'t rush forward after a weak ball. They will attack it, so stay back and defend.',
+          },
+        },
+      ],
+      tip: 'Beaten at the back? You can hit the ball into your own glass (contra-pared) as long as it then flies over the net.',
+    },
+
+    {
+      id: 'play-outside',
+      level: 3,
+      title: 'Out of the court',
+      setup: 'You are playing on a court with open exits beside the net. An opponent\'s smash bounces near your service line on the right and flies out of the court over the side wall.',
+      rally: { players: { you: [7.4, 14.6] }, shots: [{ path: [[7.4, 14.6], [7.0, 8.0]], h: 'high', players: { you: [7.6, 15.4] } }] },
+      scene: {
+        players: { you: [7.6, 15.4], partner: [2.5, 15.8], opp1: P.oppLNet, opp2: [7.0, 8.0] },
+        ball: { pos: [9.6, 14.0], h: 'high', trail: [[7.0, 8.0], [8.6, 13.0], [9.6, 14.0]], predict: [[9.6, 14.0], [10.9, 15.2]], bounces: [[8.6, 13.0]] },
+      },
+      steps: [
+        {
+          type: 'choice', label: 'Hit or leave?',
+          prompt: 'The ball is leaving the court. What do you do?',
+          options: [
+            { text: 'Run out through the exit and play it back before it bounces twice', rating: 'best', feedback: 'Yes! On courts with exits you may leave the court to play the ball, as long as it has not bounced a second time. Your shot has to go back into the opponents\' court.' },
+            { text: 'Give up the point', rating: 'bad', feedback: 'Not on a court with exits! You can chase the ball outside and play it back.' },
+            { text: 'Wait for it to come back off the mesh', rating: 'bad', feedback: 'It is going over the wall. Once it is out of the court, it is not coming back.' },
+          ],
+        },
+        {
+          type: 'aim', label: 'Where to hit', hitter: 'you',
+          scene: { players: { you: [10.8, 15.0] } },
+          context: 'You are outside the court, off balance, with both opponents at the net.',
+          prompt: 'Tap where your return should land.',
+          best: ['back-L', 'back-M', 'back-R'], ok: ['mid-M'],
+          feedback: {
+            best: 'A high, deep lob back into their court gives you time to get back inside.',
+            ok: 'It is in, but from outside the court you need time. A high, deep lob is better.',
+            bad: 'From outside the court you are out of position. A short ball will be put away while you are still running back.',
+          },
+        },
+        {
+          type: 'move', label: 'Where to move',
+          prompt: 'Your lob goes back in. Tap where you should run to.',
+          best: ['back-R'], ok: ['back-M', 'mid-R'],
+          feedback: {
+            best: 'Get back into the court on your side, behind the service line, ready to defend.',
+            ok: 'You are back in, but get behind the service line on your own side.',
+            bad: 'Get back in and cover your side at the back. Your partner has been defending alone!',
+          },
+        },
+      ],
+      tip: 'On courts with exits, a ball that leaves the court is not lost: chase it, lob it back deep, and sprint back in.',
     },
   ];
 

@@ -30,6 +30,20 @@ Step types:
 A step can include `scene` (positions to change before it's shown) and `after` (positions to animate
 once it has been answered, e.g. your partner following you to the net).
 
+A situation can also include a `rally`, which plays before the freeze:
+
+```js
+rally: {
+  players: { you: [7.3, 14.6] },              // starting positions (default: the scene's)
+  shots: [                                     // earlier shots, played in order
+    { path: [[7.3, 14.6], [2.7, 3.3, 'b'], [2.5, 1.8]], h: 'mid', players: { you: [7.5, 13] } },
+  ],
+}
+```
+
+The scene ball's `trail` is always played last, as the shot that leads to the decision. In a path,
+`'b'` marks a bounce and `'g'` a glass hit. Points on the court's edge count as glass automatically.
+
 ## Roadmap
 
 ### Phase 1: playable core ✅
@@ -38,11 +52,16 @@ once it has been answered, e.g. your partner following you to the net).
 - 12 situations across 3 levels (Fundamentals, Tactics, Advanced) that unlock in turn
 - Feedback and a key takeaway for every situation; best scores saved in the browser
 
-### Phase 2: richer situations (proposed)
-- Animated lead-up: the rally plays out up to the decision point
-- Ball physics for wall rebounds (back glass, side glass, double walls)
-- More content: serve and positioning, contra-pared, por tres / por cuatro, left-handed partners
-- Choose your side (left/drive or right/revés) and flip situations to match
+### Phase 2: animated rallies and more situations ✅
+- Each situation's lead-up plays out (with arcs, bounces and glass rebounds, and players moving and swinging), then freezes at the decision. Skip and Replay buttons included
+- Aimed shots fly with a real arc; balls coming off the glass between steps are animated
+- 8 new situations (20 in total): serving, off the side glass, moving with the ball, split opponents,
+  lobbing net-huggers, the switch (cambio), the contra-pared, and playing from outside the court
+- Respects the "reduce motion" accessibility setting
+
+### Phase 2b: still to do (proposed)
+- Choose your side (left or right) and flip situations to match; left-handed partners
+- Double-wall rebounds
 - Compact phone layout (court and question on one screen)
 
 ### Phase 3: game feel (proposed)

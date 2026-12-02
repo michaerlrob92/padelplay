@@ -47,7 +47,10 @@
     <!-- GAME -->
     <section id="game" class="view" hidden>
       <div class="court-wrap">
-        <svg id="court" role="img" aria-label="Top-down padel court showing player and ball positions" preserveAspectRatio="xMidYMid meet"></svg>
+        <div class="court-stage">
+          <svg id="court" role="img" aria-label="Top-down padel court showing player and ball positions" preserveAspectRatio="xMidYMid meet"></svg>
+          <div class="freeze" id="freeze" aria-hidden="true">Pause · your call</div>
+        </div>
         <div class="court-hint" id="courtHint" aria-live="polite"></div>
         <ul class="legend">
           <li><span class="lg lg-you"></span>You</li>

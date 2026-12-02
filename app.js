@@ -13,7 +13,13 @@
     opp: [['back', 0, 3.05], ['mid', 3.05, 7], ['net', 7, 10]],
     own: [['net', 10, 13], ['mid', 13, 16.95], ['back', 16.95, 20]],
   };
-  const BALL_HEIGHT = { high: { y: -0.9, s: 1.3 }, mid: { y: -0.4, s: 1.08 }, low: { y: -0.1, s: 1 } };
+  // how far the ball is drawn above its shadow (metres-ish) for each height label
+  const LIFT = { high: 0.9, mid: 0.4, low: 0.1 };
+  const liftFor = (h) => LIFT[h || 'low'];
+  // extra arc height on the first leg of a shot, by shot height
+  const ARC = { high: 2.4, mid: 0.6, low: 0.3 };
+  const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
   const $ = (sel) => document.querySelector(sel);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -145,6 +151,7 @@
     Object.keys(defsP).forEach((k) => {
       const g = el('g', { class: 'player ' + defsP[k].cls }, layers.players);
       if (k === 'you') el('circle', { r: 0.78, class: 'halo' }, g);
+      el('circle', { r: 0.46, class: 'swing-ring' }, g);
       el('circle', { r: 0.46, class: 'body' }, g);
       const t = el('text', { class: 'p-label' }, g);
       t.textContent = defsP[k].label;
@@ -199,8 +206,7 @@
     layers.traj.innerHTML = '';
     if (b) {
       setPos(ballEls.g, b.pos);
-      const h = BALL_HEIGHT[b.h || 'low'];
-      ballEls.inner.style.transform = `translate(0px, ${h.y}px) scale(${h.s})`;
+      setLift(liftFor(b.h));
       if (b.trail) el('polyline', { points: pts(b.trail), class: 'trail-in', 'marker-end': 'url(#arrow-in)' }, layers.traj);
       if (b.predict) el('polyline', { points: pts(b.predict), class: 'predict', 'marker-end': 'url(#arrow-in)' }, layers.traj);
       if (b.shot) el('polyline', { points: pts(b.shot), class: 'trail-out', 'marker-end': 'url(#arrow-out)' }, layers.traj);
@@ -214,6 +220,132 @@
       svg.getBoundingClientRect();
       requestAnimationFrame(() => requestAnimationFrame(() => svg.classList.remove('instant')));
     }
+  }
+
+  // ------------------------------------------------------------------ animation
+  // Shot paths are lists of points: [x, y] or [x, y, 'b'] (bounce) or [x, y, 'g'] (glass).
+  // Points listed in `bounces`, or on a wall line, are treated as bounces / glass hits.
+  let animToken = 0;
+
+  function setLift(lift) {
+    ballEls.inner.style.transform = `translate(0px, ${-lift}px) scale(${1 + lift * 0.33})`;
+  }
+  function setBall(x, y, lift) {
+    ballEls.g.style.display = '';
+    ballEls.g.style.transform = `translate(${x}px, ${y}px)`;
+    setLift(lift);
+  }
+  const isBounce = (p, bounces) => p[2] === 'b' || (bounces || []).some((q) => Math.hypot(q[0] - p[0], q[1] - p[1]) < 0.05);
+  const onWall = (p) => p[2] === 'g' || p[1] <= 0.02 || p[1] >= 19.98 || p[0] <= 0.02 || p[0] >= 9.98;
+
+  function buildFlight(path, opts) {
+    const lifts = path.map((p, i) => {
+      if (isBounce(p, opts.bounces)) return 0;
+      if (i === 0) return p[2] === 'g' ? 0.7 : 0.8;
+      if (onWall(p)) return 0.7;
+      if (i === path.length - 1 && opts.endLift != null) return opts.endLift;
+      return 0.7;
+    });
+    const contactStart = !isBounce(path[0], opts.bounces) && path[0][2] !== 'g';
+    const segs = [];
+    for (let i = 0; i < path.length - 1; i++) {
+      const a = path[i], b = path[i + 1];
+      const d = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      const first = i === 0 && contactStart;
+      const speed = first && opts.h === 'high' ? 7 : 11;
+      segs.push({ a, b, la: lifts[i], lb: lifts[i + 1], arc: first ? ARC[opts.h || 'mid'] : 0.35, dur: Math.max(220, (d / speed) * 1000) });
+    }
+    return { segs, contactStart };
+  }
+
+  function animateFlight(segs, token) {
+    return new Promise((resolve) => {
+      if (!segs.length) return resolve(true);
+      svg.classList.add('animating');
+      let i = 0, t0 = null;
+      const frame = (ts) => {
+        if (token !== animToken) { svg.classList.remove('animating'); return resolve(false); }
+        if (t0 === null) t0 = ts;
+        const s = segs[i];
+        const t = (ts - t0) / s.dur;
+        if (t >= 1) {
+          setBall(s.b[0], s.b[1], s.lb);
+          i++; t0 = ts;
+          if (i >= segs.length) { svg.classList.remove('animating'); return resolve(true); }
+        } else {
+          setBall(s.a[0] + (s.b[0] - s.a[0]) * t, s.a[1] + (s.b[1] - s.a[1]) * t, s.la + (s.lb - s.la) * t + s.arc * Math.sin(Math.PI * t));
+        }
+        requestAnimationFrame(frame);
+      };
+      requestAnimationFrame(frame);
+    });
+  }
+
+  function movePlayers(players, ms) {
+    Object.keys(players || {}).forEach((k) => {
+      scene.players[k] = clone(players[k]);
+      playerEls[k].style.transitionDuration = ms + 'ms';
+      setPos(playerEls[k], players[k]);
+    });
+  }
+  function resetPlayerDurations() {
+    Object.values(playerEls).forEach((g) => { g.style.transitionDuration = ''; });
+  }
+
+  function swingAt(p) {
+    let best = null, bd = 1.6;
+    Object.keys(scene.players).forEach((k) => {
+      const q = scene.players[k];
+      const d = Math.hypot(q[0] - p[0], q[1] - p[1]);
+      if (d < bd) { bd = d; best = k; }
+    });
+    if (!best) return;
+    const g = playerEls[best];
+    g.classList.remove('swing');
+    void g.getBBox();
+    g.classList.add('swing');
+    setTimeout(() => g.classList.remove('swing'), 500);
+  }
+
+  function playShot(shot, token, endLift) {
+    const { segs, contactStart } = buildFlight(shot.path, { bounces: shot.bounces, h: shot.h, endLift });
+    if (contactStart) swingAt(shot.path[0]);
+    if (shot.players) movePlayers(shot.players, segs.reduce((a, s) => a + s.dur, 0));
+    return animateFlight(segs, token);
+  }
+
+  // Plays the lead-up: optional rally shots, then the scene's incoming ball (its trail).
+  async function playIntro(s) {
+    const token = ++animToken;
+    const r = s.rally || {};
+    const b = s.scene.ball;
+    scene = { players: Object.assign(clone(s.scene.players), clone(r.players || {})), ball: b && !b.trail ? clone(b) : null };
+    clearOverlays();
+    renderScene(true);
+    await wait(450);
+    if (token !== animToken) return false;
+
+    const shots = clone(r.shots || []);
+    if (b && b.trail) shots.push({ path: b.trail, bounces: b.bounces, h: b.h, players: s.scene.players, final: true });
+    else movePlayers(s.scene.players, 700);
+
+    for (const shot of shots) {
+      const ok = await playShot(shot, token, shot.final ? liftFor(b.h) : undefined);
+      if (!ok) return false;
+    }
+    if (!shots.length) await wait(700);
+    if (token !== animToken) return false;
+    scene = clone(s.scene);
+    resetPlayerDurations();
+    renderScene(false);
+    return true;
+  }
+
+  function flashFreeze() {
+    const f = $('#freeze');
+    f.classList.remove('show');
+    void f.offsetWidth;
+    f.classList.add('show');
   }
 
   function applyOverrides(over) {
@@ -271,6 +403,8 @@
   }
 
   function renderHome() {
+    animToken++;
+    state.intro = false;
     showView('home');
     const cards = LEVELS.map((lvl) => {
       const st = levelStats(lvl.id);
@@ -312,9 +446,48 @@
     state.stepIdx = 0;
     state.sPoints = 0;
     state.results = [];
-    scene = clone(s.scene);
-    clearOverlays();
-    renderScene(true);
+    if (REDUCED) {
+      scene = clone(s.scene);
+      clearOverlays();
+      renderScene(true);
+      return showStep();
+    }
+    runIntro();
+  }
+
+  function runIntro() {
+    const s = curScenario();
+    state.intro = true;
+    tapMode = null;
+    svg.classList.remove('interactive');
+    $('#panel').innerHTML = `
+      ${panelHead()}
+      <h2>${esc(s.title)}</h2>
+      <p class="setup">${esc(s.setup)}</p>
+      ${renderDots()}
+      <div class="step-card intro-card">
+        <div class="step-label">Watch the point</div>
+        <p class="prompt"><span class="live-dot" aria-hidden="true"></span>The point plays out, then pauses at the moment you have to decide…</p>
+      </div>
+      <div class="panel-actions">
+        <button class="btn ghost" data-action="quit">Quit to levels</button>
+        <button class="btn primary" data-action="skip">Skip</button>
+      </div>`;
+    updateTopScore();
+    $('#courtHint').textContent = 'Watch the point…';
+    playIntro(s).then((done) => { if (done && state.intro && curScenario() === s) endIntro(false); });
+  }
+
+  function endIntro(skipped) {
+    state.intro = false;
+    if (skipped) {
+      animToken++;
+      scene = clone(curScenario().scene);
+      resetPlayerDurations();
+      clearOverlays();
+      renderScene(true);
+    }
+    flashFreeze();
     showStep();
   }
 
@@ -351,7 +524,16 @@
     clearOverlays();
     if (scene.ball && scene.ball.shot) delete scene.ball.shot;
     applyOverrides(step.scene);
-    renderScene(false);
+    const nb = step.scene && step.scene.ball;
+    if (nb && nb.trail && !REDUCED) {
+      // animate the ball along its new path (e.g. coming off the glass), then draw the scene
+      const token = ++animToken;
+      layers.traj.innerHTML = '';
+      playShot({ path: nb.trail, bounces: nb.bounces, h: nb.h, players: step.scene.players }, token, liftFor(nb.h))
+        .then((ok) => { if (ok) { resetPlayerDurations(); renderScene(false); } });
+    } else {
+      renderScene(false);
+    }
 
     let body;
     if (step.type === 'choice') {
@@ -377,7 +559,10 @@
       </div>
       <div id="feedback"></div>
       <div class="panel-actions">
-        <button class="btn ghost" data-action="quit">Quit to levels</button>
+        <div class="actions-left">
+          <button class="btn ghost" data-action="quit">Quit to levels</button>
+          ${state.stepIdx === 0 && !REDUCED ? '<button class="btn ghost" data-action="replay">Replay point</button>' : ''}
+        </div>
         <button class="btn primary" id="continueBtn" hidden></button>
       </div>`;
     updateTopScore();
@@ -426,13 +611,14 @@
       else if (z.half === 'own') { rating = 'bad'; text = 'That never makes it over the net. Aim for the opponents\' side.'; }
       else { rating = rateZone(step, z.id); text = step.feedback[rating]; }
 
-      // fly the ball from the hitter to the target
-      scene.ball = { pos: from, h: 'mid' };
-      renderScene(true);
-      requestAnimationFrame(() => requestAnimationFrame(() => {
-        scene.ball = { pos: [x, y], h: 'low', shot: [from, [x, y]] };
-        renderScene(false);
-      }));
+      // fly the ball from the hitter to the target (deep targets get a lob's arc)
+      const deep = z && z.half === 'opp' && z.id.startsWith('back');
+      const token = ++animToken;
+      layers.traj.innerHTML = '';
+      scene.ball = { pos: [x, y], h: 'low', shot: [from, [x, y]] };
+      const done = () => renderScene(false);
+      if (REDUCED) done();
+      else playShot({ path: [from, [x, y, 'b']], h: deep ? 'high' : 'mid' }, token).then((ok) => { if (ok) done(); });
       revealZones('opp', step);
       el('circle', { cx: x, cy: y, r: 0.32, class: 'landing r-' + rating }, layers.marks);
     } else {
@@ -562,6 +748,8 @@
     if (t.dataset.opt != null) return answerChoice(Number(t.dataset.opt));
     const a = t.dataset.action;
     if (a === 'home' || a === 'quit') return renderHome();
+    if (a === 'skip') return endIntro(true);
+    if (a === 'replay') return runIntro();
     if (a === 'retry') { state.levelPoints -= state.lastGot || 0; state.lastGot = 0; return startScenario(); }
     if (a === 'next-scenario') { state.sIdx++; return startScenario(); }
     if (a === 'level-done') return finishLevel();

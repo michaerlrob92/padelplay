@@ -295,3 +295,28 @@ main { max-width: 1180px; margin: 0 auto; padding: 24px 20px 48px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ------------------------------------------------------------------ phase 2: animation */
+.court-stage { position: relative; max-width: 100%; }
+.freeze {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(0.8);
+  background: var(--accent); color: var(--accent-ink); font-weight: 850; letter-spacing: 0.5px;
+  padding: 8px 16px; border-radius: 999px; white-space: nowrap; pointer-events: none;
+  opacity: 0; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+.freeze.show { animation: freeze 1.3s ease both; }
+@keyframes freeze {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.7); }
+  15% { opacity: 1; transform: translate(-50%, -50%) scale(1.05); }
+  25% { transform: translate(-50%, -50%) scale(1); }
+  75% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1); }
+}
+#court.animating .ball-g, #court.animating .ball-lift { transition: none !important; }
+#court .swing-ring { fill: none; stroke: #fff; stroke-width: 0.08; opacity: 0; transform-origin: 0 0; }
+#court .player.swing .swing-ring { animation: swing 0.45s ease-out; }
+@keyframes swing { from { opacity: 0.95; transform: scale(1); } to { opacity: 0; transform: scale(2); } }
+.intro-card .prompt { display: flex; align-items: center; gap: 10px; margin: 0; font-weight: 600; color: #c9d7e6; }
+.live-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--bad); flex: none; animation: blink 1s ease-in-out infinite; }
+@keyframes blink { 50% { opacity: 0.25; } }
+.actions-left { display: flex; gap: 8px; flex-wrap: wrap; }
