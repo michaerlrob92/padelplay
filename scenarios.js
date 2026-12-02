@@ -45,7 +45,7 @@
       level: 1,
       rally: { players: { you: [7.3, 14.6], partner: [2.6, 14.6] }, shots: [{ path: [[7.3, 14.6], [2.7, 3.3, 'b'], [2.5, 1.8]], h: 'mid', players: { you: [7.5, 13.0], partner: [2.5, 13.0] } }] },
       title: 'Lobbed at the net',
-      setup: 'You and your partner are at the net. The opponent on the left sends a high, deep lob over your head. It will land near the back of your side.',
+      setup: 'You and your partner are at the net. The opponent on the {left} sends a high, deep lob over your head. It will land near the back of your side.',
       scene: {
         players: { you: P.youNet, partner: P.partnerNet, opp1: [2.5, 1.8], opp2: [7.5, 2.2] },
         ball: { pos: [7.0, 13.6], h: 'high', trail: [[2.5, 1.8], [7.0, 13.6]], predict: [[7.0, 13.6], [7.6, 18.4], [7.8, 20]], bounces: [[7.6, 18.4]] },
@@ -105,7 +105,7 @@
       level: 1,
       rally: { shots: [{ path: [[7.5, 12.8], [2.8, 3.6, 'b'], [2.5, 1.6]], h: 'mid' }] },
       title: 'In or out?',
-      setup: 'You are both at the net. The opponent at the back on the left hits a hard, flat ball. It is still rising as it passes you at shoulder height.',
+      setup: 'You are both at the net. The opponent at the back on the {left} hits a hard, flat ball. It is still rising as it passes you at shoulder height.',
       scene: {
         players: { you: P.youNet, partner: P.partnerNet, opp1: P.oppLBack, opp2: P.oppRNet },
         ball: { pos: [6.6, 12.4], h: 'mid', trail: [[2.5, 1.6], [6.6, 12.4]], predict: [[6.6, 12.4], [8.4, 20]] },
@@ -128,7 +128,7 @@
       id: 'serve-return',
       level: 1,
       title: 'Returning serve',
-      setup: 'You are receiving serve on the right. The server serves diagonally from their side, then runs forward to the net. Their partner is already at the net.',
+      setup: 'You are receiving serve on the {right}. The server serves diagonally from their side, then runs forward to the net. Their partner is already at the net.',
       scene: {
         players: { you: [7.6, 18.7], partner: [2.5, 13.5], opp1: [2.8, 1.5], opp2: P.oppRNet },
         ball: { pos: [7.4, 17.6], h: 'low', trail: [[2.8, 1.5], [6.8, 15.4], [7.4, 17.6]], bounces: [[6.8, 15.4]] },
@@ -176,7 +176,7 @@
       level: 1,
       rally: { shots: [{ path: [[2.5, 12.8], [7.2, 3.4, 'b'], [7.5, 1.8]], h: 'mid' }] },
       title: 'Your partner is lobbed',
-      setup: 'You are both at the net. The opponent on the right lobs over your partner on the left. It is too high and deep for your partner to smash.',
+      setup: 'You are both at the net. The opponent on the {right} lobs over your partner on the {left}. It is too high and deep for your partner to smash.',
       scene: {
         players: { you: P.youNet, partner: P.partnerNet, opp1: P.oppLBack, opp2: [7.5, 1.8] },
         ball: { pos: [2.6, 13.6], h: 'high', trail: [[7.5, 1.8], [2.6, 13.6]], predict: [[2.6, 13.6], [2.3, 18.3], [2.2, 20]], bounces: [[2.3, 18.3]] },
@@ -211,7 +211,7 @@
       level: 1,
       rally: { players: { opp2: [7.2, 2.6] }, shots: [{ path: [[7.5, 12.8], [7.3, 3.4, 'b'], [7.5, 1.6]], h: 'mid', players: { opp2: [7.5, 1.6] } }] },
       title: 'An easy volley',
-      setup: 'You are both at the net and both opponents are at the back. The opponent on the right hits a slow, mid-height ball towards you.',
+      setup: 'You are both at the net and both opponents are at the back. The opponent on the {right} hits a slow, mid-height ball towards you.',
       scene: {
         players: { you: P.youNet, partner: P.partnerNet, opp1: P.oppLBack, opp2: P.oppRBack },
         ball: { pos: [7.0, 12.2], h: 'mid', trail: [[7.5, 1.6], [7.0, 12.2]] },
@@ -256,7 +256,7 @@
       level: 2,
       rally: { shots: [{ path: [[2.5, 12.8], [2.8, 3.0, 'b'], [2.5, 1.6]], h: 'mid' }] },
       title: 'The bandeja',
-      setup: 'You are at the net on the right. An opponent at the back plays a lob that isn\'t very deep. It will come down around your service line.',
+      setup: 'You are at the net on the {right}. An opponent at the back plays a lob that isn\'t very deep. It will come down around your service line.',
       scene: {
         players: { you: P.youNet, partner: P.partnerNet, opp1: P.oppLBack, opp2: P.oppRBack },
         ball: { pos: [7.4, 14.8], h: 'high', trail: [[2.5, 1.6], [7.4, 14.8]], predict: [[7.4, 14.8], [7.6, 17.6]], bounces: [[7.6, 17.6]] },
@@ -301,7 +301,7 @@
       level: 2,
       rally: { players: { opp1: [2.7, 5.2], opp2: [7.3, 5.4] }, shots: [{ path: [[2.5, 18.4], [2.5, 7.2]], h: 'low', players: { opp1: [2.5, 7.2], opp2: [7.5, 7.2] } }] },
       title: 'Winning back the net',
-      setup: 'Both opponents are at the net and you are both at the back. A ball comes to you on the right after bouncing, at about knee height.',
+      setup: 'Both opponents are at the net and you are both at the back. A ball comes to you on the {right} after bouncing, at about knee height.',
       scene: {
         players: { you: [7.5, 18.4], partner: [2.5, 18.4], opp1: P.oppLNet, opp2: P.oppRNet },
         ball: { pos: [7.2, 17.6], h: 'low', trail: [[2.5, 7.2], [6.6, 15.2], [7.2, 17.6]], bounces: [[6.6, 15.2]] },
@@ -345,6 +345,7 @@
     {
       id: 'middle-ball',
       level: 2,
+      fixedSide: 'right',
       rally: { shots: [{ path: [[2.5, 12.8], [7.2, 3.0, 'b'], [7.5, 1.6]], h: 'mid' }] },
       title: 'Down the middle',
       setup: 'You are both at the net: you on the right, your partner on the left. You are both right-handed. An opponent hits a ball straight down the middle, between you.',
@@ -434,6 +435,7 @@
     {
       id: 'vibora',
       level: 3,
+      fixedSide: 'left',
       rally: { shots: [{ path: [[7.5, 12.8], [7.2, 3.0, 'b'], [7.5, 1.6]], h: 'mid' }] },
       title: 'The víbora',
       setup: 'This time you are playing on the left at the net. An opponent lobs over your right shoulder at medium depth. You have time to get into position.',
@@ -480,7 +482,7 @@
       level: 3,
       rally: { players: { you: [7.4, 18.4] }, shots: [{ path: [[7.4, 18.4], [7.5, 8.2]], h: 'high', players: { you: [7.5, 17.6] } }] },
       title: 'Defending a smash',
-      setup: 'You are at the back on the right. An opponent at the net smashes hard and flat. The ball will bounce in front of you, then fly up off the back glass.',
+      setup: 'You are at the back on the {right}. An opponent at the net smashes hard and flat. The ball will bounce in front of you, then fly up off the back glass.',
       scene: {
         players: { you: [7.5, 17.6], partner: [2.5, 17.8], opp1: [2.5, 7.5], opp2: [7.5, 8.2] },
         ball: { pos: [7.3, 15.0], h: 'mid', trail: [[7.5, 8.2], [7.3, 15.0]], predict: [[7.3, 15.0], [7.4, 16.6], [7.6, 20], [7.4, 17.4]], bounces: [[7.4, 16.6]] },
@@ -528,7 +530,7 @@
       level: 3,
       rally: { players: { you: [7.4, 16.0] }, shots: [{ path: [[2.5, 17.4], [2.5, 7.2]], h: 'low' }] },
       title: 'The bajada',
-      setup: 'You are at the back on the right. An opponent\'s lob was a little too long: it bounced deep and is coming high off the back glass, which gives you time.',
+      setup: 'You are at the back on the {right}. An opponent\'s lob was a little too long: it bounced deep and is coming high off the back glass, which gives you time.',
       scene: {
         players: { you: [7.6, 17.0], partner: [2.5, 17.4], opp1: P.oppLNet, opp2: P.oppRNet },
         ball: { pos: [7.4, 17.8], h: 'high', trail: [[2.5, 7.2], [7.2, 18.6], [7.5, 20], [7.4, 17.8]], bounces: [[7.2, 18.6]] },
@@ -575,7 +577,7 @@
       id: 'serve',
       level: 1,
       title: 'Your serve',
-      setup: 'It is your serve, from the right side of your court. Your partner waits at the net on the left. The receiver is diagonally opposite you.',
+      setup: 'It is your serve, from the {right} side of your court. Your partner waits at the net on the {left}. The receiver is diagonally opposite you.',
       rally: { players: { you: [7.2, 18.9] } },
       scene: {
         players: { you: [7.2, 19.4], partner: P.partnerNet, opp1: [2.4, 1.6], opp2: P.oppRNet },
@@ -593,13 +595,13 @@
         },
         {
           type: 'aim', label: 'Where to serve', hitter: 'you',
-          context: 'The serve must land in the box diagonally opposite you: on the left as you look at it, between the net and their service line.',
+          context: 'The serve must land in the box diagonally opposite you: on the {left} as you look at it, between the net and their service line.',
           prompt: 'Tap where your serve should land.',
           best: ['mid-L'], ok: ['mid-M'],
           feedback: {
             best: 'Deep in the box, close to the side glass. The ball comes off the glass into the receiver\'s body, which makes a strong return difficult.',
             ok: 'Down the centre, towards the T, is a good target too. Just be careful, because half of this area is the wrong box.',
-            bad: 'That is either a fault or an easy serve. It must land in the diagonal box (on the left), and a short serve just sits up to be attacked.',
+            bad: 'That is either a fault or an easy serve. It must land in the diagonal box (on the {left}), and a short serve just sits up to be attacked.',
           },
         },
         {
@@ -620,7 +622,7 @@
       id: 'side-glass',
       level: 1,
       title: 'Off the side glass',
-      setup: 'You are both at the back and the opponents are at the net. An opponent volleys cross-court. The ball bounces in your court on the right and is heading for the side glass.',
+      setup: 'You are both at the back and the opponents are at the net. An opponent volleys cross-court. The ball bounces in your court on the {right} and is heading for the side glass.',
       rally: { players: { opp1: [2.7, 6.0], opp2: [7.3, 6.2] }, shots: [{ path: [[2.5, 18.4], [2.5, 7.2]], h: 'low', players: { opp1: [2.5, 7.2], opp2: [7.5, 7.2] } }] },
       scene: {
         players: { you: [7.2, 18.2], partner: [2.5, 18.4], opp1: P.oppLNet, opp2: P.oppRNet },
@@ -638,12 +640,12 @@
         },
         {
           type: 'move', label: 'Where to move',
-          prompt: 'The ball comes off the side glass towards the back right. Tap where you should be to play it.',
+          prompt: 'The ball comes off the side glass towards the back {right}. Tap where you should be to play it.',
           best: ['back-R'], ok: ['mid-R', 'back-M'],
           feedback: {
             best: 'Good. Stay behind the ball and give it space to come off the glass towards you.',
-            ok: 'Close, but give the ball more room. It is coming back towards the back right corner, so get behind it.',
-            bad: 'The ball comes off the side glass towards the back right of your court. Get behind it.',
+            ok: 'Close, but give the ball more room. It is coming back towards the back {right} corner, so get behind it.',
+            bad: 'The ball comes off the side glass towards the back {right} of your court. Get behind it.',
           },
         },
         {
@@ -666,7 +668,7 @@
       id: 'shift-with-ball',
       level: 2,
       title: 'Move with the ball',
-      setup: 'You are both at the net: your partner on the left, you on the right. Your partner\'s volley has pushed an opponent deep into the corner on the left, close to the side glass.',
+      setup: 'You are both at the net: your partner on the {left}, you on the {right}. Your partner\'s volley has pushed an opponent deep into the corner on the {left}, close to the side glass.',
       rally: { shots: [{ path: [[2.5, 12.8], [1.4, 3.4, 'b'], [1.6, 1.6]], h: 'mid', players: { opp1: [1.6, 1.6] } }] },
       scene: {
         players: { you: P.youNet, partner: P.partnerNet, opp1: [1.6, 1.6], opp2: [7.0, 2.0] },
@@ -689,8 +691,8 @@
           prompt: 'Now that you have both shifted, who covers what?',
           options: [
             { text: 'Your partner covers the line, you cover the middle', rating: 'best', feedback: 'Right. The player on the ball side covers the line, and the other player closes the middle. That leaves only a very difficult cross-court angle open.' },
-            { text: 'You both cover the middle', rating: 'bad', feedback: 'That leaves the line on the left wide open for an easy pass.' },
-            { text: 'You cover your own line on the right', rating: 'bad', feedback: 'From the far corner, a ball down your line has to cross the whole court, so it is the least likely shot. The middle and your partner\'s line are the threats.' },
+            { text: 'You both cover the middle', rating: 'bad', feedback: 'That leaves the line on the {left} wide open for an easy pass.' },
+            { text: 'You cover your own line on the {right}', rating: 'bad', feedback: 'From the far corner, a ball down your line has to cross the whole court, so it is the least likely shot. The middle and your partner\'s line are the threats.' },
           ],
         },
       ],
@@ -701,7 +703,7 @@
       id: 'split-opponents',
       level: 2,
       title: 'One up, one back',
-      setup: 'You are at the net on the right. The opponents are split: one is at the net, the other is stuck in no-man\'s land in the middle of their half. The ball comes to you at a good volley height.',
+      setup: 'You are at the net on the {right}. The opponents are split: one is at the net, the other is stuck in no-man\'s land in the middle of their half. The ball comes to you at a good volley height.',
       rally: { players: { opp2: [7.4, 2.2] }, shots: [{ path: [[7.5, 12.8], [7.2, 3.6, 'b'], [7.0, 5.2]], h: 'mid', players: { opp2: [7.0, 5.2] } }] },
       scene: {
         players: { you: P.youNet, partner: P.partnerNet, opp1: P.oppLNet, opp2: [7.0, 5.2] },
@@ -736,7 +738,7 @@
       id: 'lob-net-huggers',
       level: 2,
       title: 'Too close to the net',
-      setup: 'You are both at the back. The opponents have crept right up to the net, waiting to volley. The ball comes to you on the right at a comfortable height.',
+      setup: 'You are both at the back. The opponents have crept right up to the net, waiting to volley. The ball comes to you on the {right} at a comfortable height.',
       rally: { players: { opp1: [2.5, 7.0], opp2: [7.5, 7.0] }, shots: [{ path: [[2.5, 18.5], [2.5, 8.6]], h: 'low', players: { opp1: [2.5, 8.6], opp2: [7.5, 8.8] } }] },
       scene: {
         players: { you: [7.5, 18.3], partner: [2.5, 18.5], opp1: [2.5, 8.6], opp2: [7.5, 8.8] },
@@ -782,7 +784,7 @@
       id: 'cambio',
       level: 3,
       title: 'Switch! (the cambio)',
-      setup: 'You are both at the net. A lob goes over your partner on the left, deep into the corner. Your partner is slow to turn, and you have the better angle to chase it.',
+      setup: 'You are both at the net. A lob goes over your partner on the {left}, deep into the corner. Your partner is slow to turn, and you have the better angle to chase it.',
       rally: { shots: [{ path: [[2.5, 12.8], [7.2, 3.4, 'b'], [7.5, 1.8]], h: 'mid' }] },
       scene: {
         players: { you: P.youNet, partner: P.partnerNet, opp1: P.oppLBack, opp2: [7.5, 1.8] },
@@ -795,7 +797,7 @@
           options: [
             { text: 'Run diagonally behind your partner to chase it, and call "switch!"', rating: 'best', feedback: 'Correct: the cambio. From your side you run diagonally and get a better view of the ball, while your partner crosses over to cover your side. Always call it.' },
             { text: 'Leave it for your partner, because it is their side', rating: 'ok', feedback: 'That is the default, but here you have the better angle and your partner is slow to turn. Talk to each other and switch.' },
-            { text: 'Both of you run back towards the ball', rating: 'bad', feedback: 'Then nobody covers the right side. One player chases, the other switches.' },
+            { text: 'Both of you run back towards the ball', rating: 'bad', feedback: 'Then nobody covers the {right} side. One player chases, the other switches.' },
           ],
         },
         {
@@ -804,14 +806,14 @@
           best: ['back-L'], ok: ['back-M'],
           after: { players: { partner: [7.6, 17.6] } },
           feedback: {
-            best: 'Yes. Get into the corner behind where your partner was, ready to play the ball off the glass. Your partner crosses over to the right.',
-            ok: 'Nearly. The ball is heading into the back left corner, so get right behind it.',
-            bad: 'The lob is going deep into the back left corner. That is where you need to be.',
+            best: 'Yes. Get into the corner behind where your partner was, ready to play the ball off the glass. Your partner crosses over to the {right}.',
+            ok: 'Nearly. The ball is heading into the back {left} corner, so get right behind it.',
+            bad: 'The lob is going deep into the back {left} corner. That is where you need to be.',
           },
         },
         {
           type: 'choice', label: 'After the switch',
-          context: 'You are now on the left and your partner is on the right.',
+          context: 'You are now on the {left} and your partner is on the {right}.',
           prompt: 'You lob back deep. What next?',
           options: [
             { text: 'Stay on your new sides until the point ends', rating: 'best', feedback: 'Right. Stay on your new sides until the point ends (or until there is a calm moment to switch back). Swapping back mid-rally causes confusion.' },
@@ -827,7 +829,7 @@
       id: 'contra-pared',
       level: 3,
       title: 'The contra-pared',
-      setup: 'You are at the back on the right. A fast ball bounced deep and has passed you, low and close to your back glass. You cannot turn to hit it towards the net.',
+      setup: 'You are at the back on the {right}. A fast ball bounced deep and has passed you, low and close to your back glass. You cannot turn to hit it towards the net.',
       rally: { players: { you: [7.2, 16.8] }, shots: [{ path: [[2.5, 17.8], [2.5, 7.2]], h: 'low' }] },
       scene: {
         players: { you: [7.0, 17.6], partner: [2.5, 17.8], opp1: P.oppLNet, opp2: P.oppRNet },
@@ -850,7 +852,7 @@
           best: ['back-R'], ok: ['back-M'],
           feedback: {
             best: 'Right. A contra-pared is a defensive escape, so expect an attack. Stay back on your side, ready to defend.',
-            ok: 'Stay back, but cover your own side. Your partner has the left.',
+            ok: 'Stay back, but cover your own side. Your partner has the {left}.',
             bad: 'Don\'t rush forward after a weak ball. They will attack it, so stay back and defend.',
           },
         },
@@ -862,7 +864,7 @@
       id: 'play-outside',
       level: 3,
       title: 'Out of the court',
-      setup: 'You are playing on a court with open exits beside the net. An opponent\'s smash bounces near your service line on the right and flies out of the court over the side wall.',
+      setup: 'You are playing on a court with open exits beside the net. An opponent\'s smash bounces near your service line on the {right} and flies out of the court over the side wall.',
       rally: { players: { you: [7.4, 14.6] }, shots: [{ path: [[7.4, 14.6], [7.0, 8.0]], h: 'high', players: { you: [7.6, 15.4] } }] },
       scene: {
         players: { you: [7.6, 15.4], partner: [2.5, 15.8], opp1: P.oppLNet, opp2: [7.0, 8.0] },

@@ -41,6 +41,10 @@ rally: {
 }
 ```
 
+Write every situation with **you on the right**. Wrap side words in braces, as in `on the {left}`, so they
+flip when the player picks the left side. If a situation only makes sense from one side, add
+`fixedSide: 'left'` (or `'right'`), and it won't be mirrored.
+
 The scene ball's `trail` is always played last, as the shot that leads to the decision. In a path,
 `'b'` marks a bounce and `'g'` a glass hit. Points on the court's edge count as glass automatically.
 
@@ -59,10 +63,15 @@ The scene ball's `trail` is always played last, as the shot that leads to the de
   lobbing net-huggers, the switch (cambio), the contra-pared, and playing from outside the court
 - Respects the "reduce motion" accessibility setting
 
-### Phase 2b: still to do (proposed)
-- Choose your side (left or right) and flip situations to match; left-handed partners
+### Phase 2b: your side and phones ✅
+- Choose your side (left/revés or right/drive) on the home screen. Situations are mirrored: positions,
+  target zones and left/right wording all flip. "Down the middle" and "The víbora" depend on
+  handedness, so they always play from one side (marked "Right side only" / "Left side only")
+- Compact phone layout: the court stays fixed at the top, and only the question panel scrolls
+
+### Still to do (proposed)
+- Left-handed you or partner (changes who takes middle balls, víbora side)
 - Double-wall rebounds
-- Compact phone layout (court and question on one screen)
 
 ### Phase 3: game feel (proposed)
 - Timed mode (decide before the ball arrives), streaks, daily challenge

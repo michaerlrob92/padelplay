@@ -30,9 +30,9 @@
   function loadProgress() {
     try {
       const p = JSON.parse(localStorage.getItem(STORE_KEY));
-      if (p && p.best) return p;
+      if (p && p.best) { p.settings = Object.assign({ side: 'right' }, p.settings); return p; }
     } catch (e) { /* storage unavailable */ }
-    return { best: {} };
+    return { best: {}, settings: { side: 'right' } };
   }
   let progress = loadProgress();
   function saveProgress() {
@@ -40,6 +40,36 @@
   }
 
   const scenariosFor = (id) => SCENARIOS.filter((s) => s.level === id);
+
+  // ------------------------------------------------------------------ side mirroring
+  // Scenarios are written with you on the right. Playing on the left mirrors every
+  // coordinate (x -> 10 - x), swaps L/R zones and flips {left}/{right} words.
+  const ZONE_RE = /^(back|mid|net)-([LMR])$/;
+  const SIDE_NAME = { right: 'Right side', left: 'Left side' };
+  function mirrorDeep(v, mirror) {
+    if (Array.isArray(v)) {
+      if (v.length >= 2 && typeof v[0] === 'number' && typeof v[1] === 'number') {
+        return mirror ? [Math.round((10 - v[0]) * 100) / 100, ...v.slice(1)] : v.slice();
+      }
+      return v.map((x) => mirrorDeep(x, mirror));
+    }
+    if (v && typeof v === 'object') {
+      const o = {};
+      for (const k in v) o[k] = mirrorDeep(v[k], mirror);
+      return o;
+    }
+    if (typeof v === 'string') {
+      const m = mirror && v.match(ZONE_RE);
+      if (m) return m[1] + '-' + { L: 'R', R: 'L', M: 'M' }[m[2]];
+      return v.replace(/\{(left|right)\}/g, (_, w) => (mirror ? (w === 'left' ? 'right' : 'left') : w));
+    }
+    return v;
+  }
+  function prepareScenario(s, side) {
+    const out = mirrorDeep(s, !s.fixedSide && side === 'left');
+    out.playedSide = s.fixedSide || side;
+    return out;
+  }
   const maxFor = (s) => s.steps.length * POINTS.best;
   const levelById = (id) => LEVELS.find((l) => l.id === id);
 
@@ -398,6 +428,7 @@
   // ------------------------------------------------------------------ views
   function showView(id) {
     ['home', 'game', 'summary'].forEach((v) => { $('#' + v).hidden = v !== id; });
+    document.body.classList.toggle('in-game', id === 'game');
     $('#topScore').textContent = '';
     window.scrollTo(0, 0);
   }
@@ -429,11 +460,16 @@
         </article>`;
     }).join('');
     $('#levelGrid').innerHTML = cards;
+    document.querySelectorAll('[data-side]').forEach((b) => {
+      const on = b.dataset.side === progress.settings.side;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
   }
 
   function startLevel(levelId) {
     state.levelId = levelId;
-    state.list = scenariosFor(levelId);
+    state.list = scenariosFor(levelId).map((s) => prepareScenario(s, progress.settings.side));
     state.sIdx = 0;
     state.levelPoints = 0;
     state.wasUnlocked = LEVELS.map((l) => isUnlocked(l.id));
@@ -474,6 +510,7 @@
         <button class="btn primary" data-action="skip">Skip</button>
       </div>`;
     updateTopScore();
+    $('#panel').scrollTop = 0;
     $('#courtHint').textContent = 'Watch the point…';
     playIntro(s).then((done) => { if (done && state.intro && curScenario() === s) endIntro(false); });
   }
@@ -506,10 +543,14 @@
 
   function panelHead() {
     const lvl = levelById(state.levelId);
+    const s = curScenario();
+    const sideNote = s.fixedSide && s.fixedSide !== progress.settings.side
+      ? `<span class="side-tag fixed" title="This situation depends on handedness, so it is always played from this side">${SIDE_NAME[s.fixedSide]} only</span>`
+      : `<span class="side-tag">${SIDE_NAME[s.playedSide]}</span>`;
     return `
       <div class="panel-head">
         <span class="pill">Level ${lvl.id} · ${esc(lvl.name)}</span>
-        <span class="muted">Situation ${state.sIdx + 1} / ${state.list.length}</span>
+        <span class="muted">${sideNote} Situation ${state.sIdx + 1} / ${state.list.length}</span>
       </div>`;
   }
 
@@ -549,7 +590,7 @@
     $('#panel').innerHTML = `
       ${panelHead()}
       <h2>${esc(s.title)}</h2>
-      <p class="setup">${esc(s.setup)}</p>
+      <p class="setup ${state.stepIdx > 0 ? 'clamp' : ''}" title="${state.stepIdx > 0 ? 'Tap to show the full situation' : ''}">${esc(s.setup)}</p>
       ${renderDots()}
       <div class="step-card">
         <div class="step-label">${stepHeading(step, state.stepIdx, s.steps.length)}</div>
@@ -566,6 +607,13 @@
         <button class="btn primary" id="continueBtn" hidden></button>
       </div>`;
     updateTopScore();
+
+    // compact layout: the panel scrolls on its own; later steps jump to the question card
+    const panel = $('#panel');
+    panel.scrollTop = 0;
+    if (state.stepIdx > 0 && panel.scrollHeight > panel.clientHeight) {
+      panel.scrollTop = document.querySelector('.step-card').getBoundingClientRect().top - panel.getBoundingClientRect().top - 8;
+    }
 
     if (step.type === 'choice') {
       tapMode = null;
@@ -707,6 +755,7 @@
         </button>
       </div>`;
     updateTopScore();
+    $('#panel').scrollTop = 0;
     $('#continueBtn').focus({ preventScroll: true });
   }
 
@@ -742,9 +791,12 @@
 
   // ------------------------------------------------------------------ events
   document.addEventListener('click', (e) => {
+    const setup = e.target.closest('.setup.clamp');
+    if (setup) { setup.classList.remove('clamp'); return; }
     const t = e.target.closest('button');
     if (!t) return;
     if (t.dataset.level) return startLevel(Number(t.dataset.level));
+    if (t.dataset.side) { progress.settings.side = t.dataset.side; saveProgress(); return renderHome(); }
     if (t.dataset.opt != null) return answerChoice(Number(t.dataset.opt));
     const a = t.dataset.action;
     if (a === 'home' || a === 'quit') return renderHome();
@@ -754,7 +806,7 @@
     if (a === 'next-scenario') { state.sIdx++; return startScenario(); }
     if (a === 'level-done') return finishLevel();
     if (a === 'reset') {
-      if (confirm('Reset all your progress?')) { progress = { best: {} }; saveProgress(); renderHome(); }
+      if (confirm('Reset all your progress?')) { progress = { best: {}, settings: progress.settings }; saveProgress(); renderHome(); }
       return;
     }
     if (t.id === 'continueBtn' && !a) return nextStep();
