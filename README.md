@@ -43,7 +43,12 @@ rally: {
 
 Write every situation with **you on the right**. Wrap side words in braces, as in `on the {left}`, so they
 flip when the player picks the left side. If a situation only makes sense from one side, add
-`fixedSide: 'left'` (or `'right'`), and it won't be mirrored.
+`fixedSide: 'left'` (or `'right'`), and it won't be mirrored. For a shot played from the forehand side,
+use `handedSide: true` with `authoredSide` set to the side a right-hander plays it from.
+
+Handedness tools: a choice step can use `optionsBy: { you, partner, both, neither }` (keyed by whose
+forehand is in the middle) instead of `options`, an aim step can use `hitter: 'taker'`, and text can
+include `{hands}` ("You are both right-handed.") and `{taker_volleys}`.
 
 The scene ball's `trail` is always played last, as the shot that leads to the decision. In a path,
 `'b'` marks a bounce and `'g'` a glass hit. Points on the court's edge count as glass automatically.
@@ -69,9 +74,13 @@ The scene ball's `trail` is always played last, as the shot that leads to the de
   handedness, so they always play from one side (marked "Right side only" / "Left side only")
 - Compact phone layout: the court stays fixed at the top, and only the question panel scrolls
 
-### Still to do (proposed)
-- Left-handed you or partner (changes who takes middle balls, víbora side)
-- Double-wall rebounds
+### Phase 2c: handedness and double walls ✅
+- "Your game" settings: your side, your hand and your partner's hand
+- "Down the middle" picks the right answer from who has their forehand in the middle (you, your partner,
+  both or neither, with the cross-court player as the tie-breaker)
+- "The víbora" is played from your forehand side (left for right-handers, right for left-handers)
+- Two double-wall situations, back glass then side glass and side glass then back glass, with animated
+  rebounds off both walls (22 situations in total)
 
 ### Phase 3: game feel (proposed)
 - Timed mode (decide before the ball arrives), streaks, daily challenge

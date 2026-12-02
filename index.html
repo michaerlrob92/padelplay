@@ -36,13 +36,32 @@
       </div>
 
       <div class="side-pick">
-        <div>
-          <h2 class="section-title">Your side</h2>
-          <p class="muted">Which side of the court do you play? Situations are mirrored to match. Two depend on handedness, so they stay on one side.</p>
+        <div class="side-intro">
+          <h2 class="section-title">Your game</h2>
+          <p class="muted">Situations are mirrored to your side. Handedness decides who takes middle balls and which side you play the víbora from.</p>
         </div>
-        <div class="seg" role="radiogroup" aria-label="Your side of the court">
-          <button role="radio" data-side="left">Left <span>revés</span></button>
-          <button role="radio" data-side="right">Right <span>drive</span></button>
+        <div class="settings-rows">
+          <div class="setting-row">
+            <span class="setting-label">Your side</span>
+            <div class="seg" role="radiogroup" aria-label="Your side of the court">
+              <button role="radio" data-setting="side" data-value="left">Left <span>revés</span></button>
+              <button role="radio" data-setting="side" data-value="right">Right <span>drive</span></button>
+            </div>
+          </div>
+          <div class="setting-row">
+            <span class="setting-label">You are</span>
+            <div class="seg" role="radiogroup" aria-label="Your playing hand">
+              <button role="radio" data-setting="hand" data-value="left">Left-handed</button>
+              <button role="radio" data-setting="hand" data-value="right">Right-handed</button>
+            </div>
+          </div>
+          <div class="setting-row">
+            <span class="setting-label">Partner is</span>
+            <div class="seg" role="radiogroup" aria-label="Your partner's playing hand">
+              <button role="radio" data-setting="partnerHand" data-value="left">Left-handed</button>
+              <button role="radio" data-setting="partnerHand" data-value="right">Right-handed</button>
+            </div>
+          </div>
         </div>
       </div>
 

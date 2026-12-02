@@ -345,10 +345,9 @@
     {
       id: 'middle-ball',
       level: 2,
-      fixedSide: 'right',
       rally: { shots: [{ path: [[2.5, 12.8], [7.2, 3.0, 'b'], [7.5, 1.6]], h: 'mid' }] },
       title: 'Down the middle',
-      setup: 'You are both at the net: you on the right, your partner on the left. You are both right-handed. An opponent hits a ball straight down the middle, between you.',
+      setup: 'You are both at the net: you on the {right}, your partner on the {left}. {hands} An opponent hits a ball straight down the middle, between you.',
       scene: {
         players: { you: P.youNet, partner: P.partnerNet, opp1: P.oppLBack, opp2: P.oppRBack },
         ball: { pos: [5.0, 12.0], h: 'mid', trail: [[7.5, 1.6], [5.0, 12.0]] },
@@ -357,15 +356,33 @@
         {
           type: 'choice', label: 'Who takes it?',
           prompt: 'Who should take this ball?',
-          options: [
-            { text: 'You, because you\'re closer to it', rating: 'ok', feedback: 'You can reach it, but it is a backhand for you. A common rule is that the player whose forehand is in the middle takes it. Agree on a rule with your partner before you play.' },
-            { text: 'Your partner, because their forehand is in the middle', rating: 'best', feedback: 'Right. For two right-handers, the player on the left has their forehand in the middle, so they usually take it. Agree on this before the match.' },
-            { text: 'Both of you go for it, just in case', rating: 'bad', feedback: 'That is how rackets clash and balls get missed. Agree in advance who takes middle balls, and call it.' },
-          ],
+          // chosen by the app from who has their forehand in the middle (depends on side and hands)
+          optionsBy: {
+            you: [
+              { text: 'You', rating: 'best', feedback: 'Right. Your forehand is in the middle and your partner\'s backhand is, so the middle ball is yours. Agree on this before the match.' },
+              { text: 'Your partner', rating: 'ok', feedback: 'They can reach it, but it is a backhand for them and your forehand is in the middle. The usual rule is that the forehand in the middle takes it.' },
+              { text: 'Both of you go for it, just in case', rating: 'bad', feedback: 'That is how rackets clash and balls get missed. Agree in advance who takes middle balls, and call it.' },
+            ],
+            partner: [
+              { text: 'You', rating: 'ok', feedback: 'You can reach it, but it is a backhand for you. The usual rule is that the player whose forehand is in the middle takes it, and here that is your partner.' },
+              { text: 'Your partner', rating: 'best', feedback: 'Right. Your partner\'s forehand is in the middle and yours is not, so they usually take it. Agree on this before the match.' },
+              { text: 'Both of you go for it, just in case', rating: 'bad', feedback: 'That is how rackets clash and balls get missed. Agree in advance who takes middle balls, and call it.' },
+            ],
+            both: [
+              { text: 'You', rating: 'ok', feedback: 'You both have your forehand in the middle, so either of you could take it. A common tie-breaker is that the player cross-court from the hitter takes it, because they see the ball for longer and have the better angle. Here that is your partner.' },
+              { text: 'Your partner', rating: 'best', feedback: 'Good. You both have your forehand in the middle, so use a tie-breaker: the player cross-court from the hitter takes it, because they have the better angle. Here that is your partner. Agree on this before the match.' },
+              { text: 'Both of you go for it, just in case', rating: 'bad', feedback: 'With two forehands in the middle, clashing rackets are even more likely. Agree a tie-breaker in advance, and call the ball.' },
+            ],
+            neither: [
+              { text: 'You', rating: 'ok', feedback: 'Neither of you has your forehand in the middle, so there is no natural choice. A common tie-breaker is that the player cross-court from the hitter takes it, and here that is your partner.' },
+              { text: 'Your partner', rating: 'best', feedback: 'Good. With two backhands in the middle, use a tie-breaker: the player cross-court from the hitter takes it, because they have the better angle. Here that is your partner. Middle balls are a weakness for this pair, so agree on it before the match.' },
+              { text: 'Both of you go for it, just in case', rating: 'bad', feedback: 'That is how rackets clash and balls get missed. Agree in advance who takes middle balls, and call it.' },
+            ],
+          },
         },
         {
-          type: 'aim', label: 'Where to hit', hitter: 'partner',
-          prompt: 'Your partner volleys it. Tap where it should land.',
+          type: 'aim', label: 'Where to hit', hitter: 'taker',
+          prompt: '{taker_volleys} Tap where it should land.',
           best: ['back-M', 'mid-M'], ok: ['back-L', 'back-R'],
           feedback: {
             best: 'Good. Deep through the middle, which gives them no angles and possible confusion.',
@@ -375,7 +392,7 @@
         },
         {
           type: 'move', label: 'Where to move',
-          prompt: 'Tap where you should be while your partner volleys.',
+          prompt: 'Tap where you should be for the next ball.',
           best: ['net-R'], ok: ['net-M'],
           feedback: {
             best: 'Stay level with your partner at the net and cover your half.',
@@ -384,7 +401,7 @@
           },
         },
       ],
-      tip: 'Agree before the match who takes the middle (usually the forehand in the middle), and call the ball.',
+      tip: 'Agree before the match who takes the middle: usually the forehand in the middle, with the cross-court player as the tie-breaker. Then call the ball.',
     },
 
     {
@@ -435,10 +452,12 @@
     {
       id: 'vibora',
       level: 3,
-      fixedSide: 'left',
+      // played from your forehand side: the left for a right-hander, the right for a left-hander
+      authoredSide: 'left',
+      handedSide: true,
       rally: { shots: [{ path: [[7.5, 12.8], [7.2, 3.0, 'b'], [7.5, 1.6]], h: 'mid' }] },
       title: 'The víbora',
-      setup: 'This time you are playing on the left at the net. An opponent lobs over your right shoulder at medium depth. You have time to get into position.',
+      setup: 'This time you are playing on the {left} at the net. An opponent lobs over your {right} (forehand) shoulder at medium depth. You have time to get into position.',
       scene: {
         players: { you: [2.5, 12.8], partner: [7.5, 12.8], opp1: P.oppLBack, opp2: P.oppRBack },
         ball: { pos: [2.8, 14.6], h: 'high', trail: [[7.5, 1.6], [2.8, 14.6]], predict: [[2.8, 14.6], [2.6, 17.4]], bounces: [[2.6, 17.4]] },
@@ -468,9 +487,9 @@
           prompt: 'Tap where you should go after the víbora.',
           best: ['net-L'], ok: ['net-M', 'mid-L'],
           feedback: {
-            best: 'Back to the net on your side (the left). Keep the pressure on.',
-            ok: 'Nearly. Recover fully to the volley position on the left.',
-            bad: 'Recover to the net on the left. You are playing the left side in this one!',
+            best: 'Back to the net on your side (the {left}). Keep the pressure on.',
+            ok: 'Nearly. Recover fully to the volley position on the {left}.',
+            bad: 'Recover to the net on the {left}. You are playing the {left} side in this one!',
           },
         },
       ],
@@ -904,6 +923,97 @@
         },
       ],
       tip: 'On courts with exits, a ball that leaves the court is not lost: chase it, lob it back deep, and sprint back in.',
+    },
+
+    // ================================================================ DOUBLE-WALL REBOUNDS
+    {
+      id: 'double-wall',
+      level: 2,
+      title: 'Back glass, then side glass',
+      setup: 'You are both at the back and the opponents are at the net. An opponent plays a deep ball into your back {right} corner. It bounces, hits the back glass, then the side glass.',
+      rally: { players: { opp1: [2.7, 6.0], opp2: [7.3, 6.2] }, shots: [{ path: [[2.5, 17.8], [2.5, 7.2]], h: 'low', players: { opp1: [2.5, 7.2], opp2: [7.5, 7.2] } }] },
+      scene: {
+        players: { you: [8.4, 17.4], partner: [2.5, 17.8], opp1: P.oppLNet, opp2: P.oppRNet },
+        ball: { pos: [9.7, 19.6], h: 'mid', trail: [[2.5, 7.2], [8.7, 18.0], [9.4, 20], [9.7, 19.6]], predict: [[9.7, 19.6], [10, 19.1], [6.0, 16.0]], bounces: [[8.7, 18.0]] },
+      },
+      steps: [
+        {
+          type: 'choice', label: 'Read the walls',
+          prompt: 'The ball has come off the back glass and is heading for the side glass. What do you do?',
+          options: [
+            { text: 'Stay deep in the corner and play it now, off the back glass', rating: 'bad', feedback: 'It is about to hit the side glass and change direction. If you stay in the corner, it comes off the side glass at you or behind you, leaving no room to swing.' },
+            { text: 'Step out of the corner and let it come off the side glass too', rating: 'best', feedback: 'Correct. After two walls the ball comes out slowly towards the middle of the court. Move out of the corner, stay side-on and let it come to you.' },
+            { text: 'Leave it, because after two walls it is dead', rating: 'bad', feedback: 'It is still in play. After bouncing, a ball can hit as many of your walls as it likes. You just have to play it before it bounces again.' },
+          ],
+        },
+        {
+          type: 'move', label: 'Where to move',
+          prompt: 'The ball will come off the side glass towards the middle. Tap where you should wait for it.',
+          best: ['back-M'], ok: ['mid-M', 'back-R'],
+          feedback: {
+            best: 'Good. Behind the ball\'s path, out of the corner, so it comes towards you and you can step into it.',
+            ok: 'Not quite. Too far forward and the ball reaches you late and low; too deep in the corner and it passes in front of you. Wait behind its path, towards the middle.',
+            bad: 'The ball comes out of the {right} corner towards the middle of your half. Wait just behind its path.',
+          },
+        },
+        {
+          type: 'choice', label: 'Which shot?',
+          scene: { ball: { pos: [6.2, 16.2], h: 'mid', trail: [[9.4, 20, 'g'], [10, 19.1], [6.2, 16.2]] } },
+          context: 'The ball drifts out of the corner at a comfortable height. Both opponents are still at the net.',
+          prompt: 'Which shot do you play?',
+          options: [
+            { text: 'A deep lob over the opponents', rating: 'best', feedback: 'Yes. With both opponents at the net, a deep lob pushes them back and gives your team time to move up.' },
+            { text: 'A soft, low ball at their feet', rating: 'ok', feedback: 'It can work if you keep it really low, but a lob is the safer choice.' },
+            { text: 'A hard drive between them', rating: 'bad', feedback: 'Hard balls to players at the net come straight back.' },
+          ],
+        },
+      ],
+      tip: 'Back glass then side glass? Get out of the corner. After two walls the ball comes out slowly towards the middle, so wait for it there.',
+    },
+
+    {
+      id: 'side-back',
+      level: 3,
+      title: 'Side glass, then back glass',
+      setup: 'You are at the back on the {right} and the opponents are at the net. A cross-court ball bounces near your service line, hits the side glass first, then runs on into the back glass.',
+      rally: { players: { you: [7.2, 16.4] }, shots: [{ path: [[2.5, 17.8], [2.5, 7.2]], h: 'low' }] },
+      scene: {
+        players: { you: [7.6, 17.0], partner: [2.5, 17.8], opp1: P.oppLNet, opp2: P.oppRNet },
+        ball: { pos: [9.8, 17.4], h: 'mid', trail: [[2.5, 7.2], [8.0, 15.6], [9.8, 17.4]], predict: [[9.8, 17.4], [10, 17.6], [8.9, 20], [8.3, 19.2]], bounces: [[8.0, 15.6]] },
+      },
+      steps: [
+        {
+          type: 'choice', label: 'Read the walls',
+          prompt: 'How do you read this one?',
+          options: [
+            { text: 'It will die deep, close to the back glass, so turn and follow it into the corner', rating: 'best', feedback: 'Correct. Side glass first, then back glass: the ball loses pace and stays deep, close to the back glass. Turn with it, stay low and be patient.' },
+            { text: 'Wait in the middle for it to come out towards you', rating: 'bad', feedback: 'After side glass then back glass, the ball usually stays deep and close to the back glass. If you wait in the middle, it never reaches you.' },
+            { text: 'Play it off the side glass before it reaches the back glass', rating: 'ok', feedback: 'Possible if you are already there, but it is a fast, awkward ball. Following it to the back glass gives you more time.' },
+          ],
+        },
+        {
+          type: 'move', label: 'Where to move',
+          prompt: 'Tap where you should be to play it as it comes off the back glass.',
+          best: ['back-R'], ok: ['back-M'],
+          feedback: {
+            best: 'Yes. Deep in the {right} corner, beside the ball\'s path, ready to play it as it comes off the back glass.',
+            ok: 'Close, but the ball stays near the {right} corner. Get a little closer to it.',
+            bad: 'Too far forward. This ball ends up deep, by the back glass in the {right} corner.',
+          },
+        },
+        {
+          type: 'choice', label: 'Which shot?',
+          scene: { ball: { pos: [8.3, 19.2], h: 'low', trail: [[10, 17.6, 'g'], [8.9, 20], [8.3, 19.2]] } },
+          context: 'The ball comes off the back glass low and slow, close to the wall. Both opponents are at the net.',
+          prompt: 'Which shot do you play?',
+          options: [
+            { text: 'A high, deep defensive lob', rating: 'best', feedback: 'Yes. From a deep, awkward position, lift it high and deep to buy time.' },
+            { text: 'A contra-pared into your own back glass', rating: 'ok', feedback: 'Only if it is too tight to the glass to play forwards. Here you have just enough room for a lob.' },
+            { text: 'A hard drive at the net player', rating: 'bad', feedback: 'From deep in the corner, a hard drive gets volleyed straight back.' },
+          ],
+        },
+      ],
+      tip: 'Side glass then back glass? The ball dies deep in the corner: turn, follow it in, and lob.',
     },
   ];
 

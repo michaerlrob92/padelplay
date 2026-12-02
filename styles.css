@@ -382,3 +382,17 @@ main { max-width: 1180px; margin: 0 auto; padding: 24px 20px 48px; }
   .setup.clamp::after { content: ''; }
   .freeze { font-size: 0.85rem; padding: 6px 12px; }
 }
+
+/* ------------------------------------------------------------------ handedness settings */
+.side-pick { align-items: flex-start; }
+.side-intro { flex: 1 1 280px; }
+.settings-rows { display: grid; gap: 8px; }
+.setting-row { display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
+.setting-label { font-size: 0.85rem; color: var(--muted); font-weight: 650; min-width: 74px; text-align: right; }
+.settings-rows .seg button { min-width: 112px; }
+@media (max-width: 520px) {
+  .settings-rows { width: 100%; }
+  .setting-row { flex-direction: column; align-items: stretch; gap: 4px; }
+  .setting-label { text-align: left; }
+  .settings-rows .seg button { min-width: 0; padding: 8px 10px; }
+}

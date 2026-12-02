@@ -27,12 +27,13 @@
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
   // ------------------------------------------------------------------ progress
+  const DEFAULT_SETTINGS = { side: 'right', hand: 'right', partnerHand: 'right' };
   function loadProgress() {
     try {
       const p = JSON.parse(localStorage.getItem(STORE_KEY));
-      if (p && p.best) { p.settings = Object.assign({ side: 'right' }, p.settings); return p; }
+      if (p && p.best) { p.settings = Object.assign({}, DEFAULT_SETTINGS, p.settings); return p; }
     } catch (e) { /* storage unavailable */ }
-    return { best: {}, settings: { side: 'right' } };
+    return { best: {}, settings: Object.assign({}, DEFAULT_SETTINGS) };
   }
   let progress = loadProgress();
   function saveProgress() {
@@ -65,10 +66,40 @@
     }
     return v;
   }
-  function prepareScenario(s, side) {
-    const out = mirrorDeep(s, !s.fixedSide && side === 'left');
-    out.playedSide = s.fixedSide || side;
-    return out;
+  const other = (side) => (side === 'left' ? 'right' : 'left');
+  // forehand faces the middle: right-hander on the left, or left-hander on the right
+  const forehandInMiddle = (hand, side) => (hand === 'right') === (side === 'left');
+
+  function playedSideFor(s, st) {
+    if (s.fixedSide) return s.fixedSide;
+    if (s.handedSide) return st.hand === 'right' ? s.authoredSide : other(s.authoredSide);
+    return st.side;
+  }
+
+  function handsText(st) {
+    if (st.hand === st.partnerHand) return `You are both ${st.hand}-handed.`;
+    return `You are ${st.hand}-handed and your partner is ${st.partnerHand}-handed.`;
+  }
+
+  function prepareScenario(s, st) {
+    const played = playedSideFor(s, st);
+    const out = mirrorDeep(s, played !== (s.authoredSide || 'right'));
+    out.playedSide = played;
+
+    // who has their forehand in the middle decides middle-ball answers
+    const youFM = forehandInMiddle(st.hand, played);
+    const partnerFM = forehandInMiddle(st.partnerHand, other(played));
+    const key = youFM && !partnerFM ? 'you' : partnerFM && !youFM ? 'partner' : youFM ? 'both' : 'neither';
+    const taker = key === 'you' ? 'you' : 'partner';
+    out.steps.forEach((step) => {
+      if (step.optionsBy) step.options = step.optionsBy[key];
+      if (step.hitter === 'taker') step.hitter = taker;
+    });
+
+    const json = JSON.stringify(out)
+      .split('{hands}').join(handsText(st))
+      .split('{taker_volleys}').join(taker === 'you' ? 'You volley it.' : 'Your partner volleys it.');
+    return JSON.parse(json);
   }
   const maxFor = (s) => s.steps.length * POINTS.best;
   const levelById = (id) => LEVELS.find((l) => l.id === id);
@@ -460,8 +491,8 @@
         </article>`;
     }).join('');
     $('#levelGrid').innerHTML = cards;
-    document.querySelectorAll('[data-side]').forEach((b) => {
-      const on = b.dataset.side === progress.settings.side;
+    document.querySelectorAll('[data-setting]').forEach((b) => {
+      const on = progress.settings[b.dataset.setting] === b.dataset.value;
       b.classList.toggle('active', on);
       b.setAttribute('aria-checked', on ? 'true' : 'false');
     });
@@ -469,7 +500,7 @@
 
   function startLevel(levelId) {
     state.levelId = levelId;
-    state.list = scenariosFor(levelId).map((s) => prepareScenario(s, progress.settings.side));
+    state.list = scenariosFor(levelId).map((s) => prepareScenario(s, progress.settings));
     state.sIdx = 0;
     state.levelPoints = 0;
     state.wasUnlocked = LEVELS.map((l) => isUnlocked(l.id));
@@ -544,8 +575,8 @@
   function panelHead() {
     const lvl = levelById(state.levelId);
     const s = curScenario();
-    const sideNote = s.fixedSide && s.fixedSide !== progress.settings.side
-      ? `<span class="side-tag fixed" title="This situation depends on handedness, so it is always played from this side">${SIDE_NAME[s.fixedSide]} only</span>`
+    const sideNote = s.playedSide !== progress.settings.side
+      ? `<span class="side-tag fixed" title="${s.handedSide ? 'This shot is played from your forehand side' : 'This situation is always played from this side'}">${SIDE_NAME[s.playedSide]} only</span>`
       : `<span class="side-tag">${SIDE_NAME[s.playedSide]}</span>`;
     return `
       <div class="panel-head">
@@ -796,7 +827,7 @@
     const t = e.target.closest('button');
     if (!t) return;
     if (t.dataset.level) return startLevel(Number(t.dataset.level));
-    if (t.dataset.side) { progress.settings.side = t.dataset.side; saveProgress(); return renderHome(); }
+    if (t.dataset.setting) { progress.settings[t.dataset.setting] = t.dataset.value; saveProgress(); return renderHome(); }
     if (t.dataset.opt != null) return answerChoice(Number(t.dataset.opt));
     const a = t.dataset.action;
     if (a === 'home' || a === 'quit') return renderHome();
