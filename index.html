@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PadelPlay · Padel Decision Trainer</title>
+  <meta name="description" content="Train your padel decision-making: hit or leave, shot choice, where to aim and where to move.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="brand" id="homeBtn" aria-label="PadelPlay home">
+      <svg viewBox="0 0 24 24" class="brand-mark" aria-hidden="true">
+        <rect x="4" y="2" width="16" height="20" rx="1.5" />
+        <line x1="4" y1="12" x2="20" y2="12" />
+        <circle cx="15" cy="7" r="2.2" class="brand-ball" />
+      </svg>
+      PadelPlay
+    </button>
+    <div class="top-score" id="topScore"></div>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section id="home" class="view">
+      <div class="hero">
+        <h1>Read the game.<br><span class="accent">Make the right call.</span></h1>
+        <p class="lead">Each situation freezes a padel point at a key moment. Decide whether to hit the ball or leave it, which shot to play, where to aim and where to move next.</p>
+      </div>
+
+      <div class="how">
+        <div class="how-item"><span class="how-n">1</span><div><strong>Hit or leave?</strong><span>Volley it, let it come off the glass, or let it go out.</span></div></div>
+        <div class="how-item"><span class="how-n">2</span><div><strong>Choose the shot</strong><span>Lob, chiquita, bandeja, víbora, smash…</span></div></div>
+        <div class="how-item"><span class="how-n">3</span><div><strong>Aim</strong><span>Tap where the ball should land.</span></div></div>
+        <div class="how-item"><span class="how-n">4</span><div><strong>Move</strong><span>Tap where you should go next.</span></div></div>
+      </div>
+
+      <h2 class="section-title">Levels</h2>
+      <div class="level-grid" id="levelGrid"></div>
+
+      <p class="foot muted">
+        Best answer = 3 pts · okay = 1 pt. Score 60% on a level to unlock the next one. Progress is saved in this browser.
+        <button class="link" data-action="reset">Reset progress</button>
+      </p>
+    </section>
+
+    <!-- GAME -->
+    <section id="game" class="view" hidden>
+      <div class="court-wrap">
+        <svg id="court" role="img" aria-label="Top-down padel court showing player and ball positions" preserveAspectRatio="xMidYMid meet"></svg>
+        <div class="court-hint" id="courtHint" aria-live="polite"></div>
+        <ul class="legend">
+          <li><span class="lg lg-you"></span>You</li>
+          <li><span class="lg lg-partner"></span>Partner</li>
+          <li><span class="lg lg-opp"></span>Opponent</li>
+          <li><span class="lg lg-ball"></span>Ball</li>
+          <li><span class="lg lg-bounce"></span>Bounce</li>
+          <li><span class="lg lg-predict"></span>Ball's path</li>
+        </ul>
+      </div>
+      <aside class="panel" id="panel" aria-live="polite"></aside>
+    </section>
+
+    <!-- LEVEL SUMMARY -->
+    <section id="summary" class="view" hidden></section>
+  </main>
+
+  <script src="scenarios.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
