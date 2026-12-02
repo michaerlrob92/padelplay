@@ -82,9 +82,17 @@ The scene ball's `trail` is always played last, as the shot that leads to the de
 - Two double-wall situations, back glass then side glass and side glass then back glass, with animated
   rebounds off both walls (22 situations in total)
 
-### Phase 3: game feel (proposed)
-- Timed mode (decide before the ball arrives), streaks, daily challenge
-- Sound effects, achievements, stats on your weakest situation types
+### Phase 3: game feel ✅
+- Timed mode (home screen setting): 11–12 s for a choice, 9 s for a tap. Running out scores 0 and
+  shows the best answer
+- Best-answer streak, shown in the top bar and the feedback, with the longest streak recorded
+- Daily challenge: the same five situations for everyone each day (seeded by date, from all levels).
+  Only the first run counts. Includes a day streak and a "Copy result" button that copies a coloured-square summary
+- Sound effects synthesised with Web Audio (hits, bounces, glass, right/wrong, fanfare), with an on/off setting
+- 15 achievements, with a pop-up when you earn one
+- Stats: streak tiles, and points won by skill (hit or leave, shot choice, aiming, positioning,
+  teamwork and rules) with the weakest flagged. "Practise weak spots" replays the five situations with the lowest best score
+- A step's skill is worked out from its type and label. Override it with `skill: 'reading' | 'shots' | 'aim' | 'move' | 'teamwork'`
 
 ### Phase 4: online (proposed)
 - Deploy to a public URL; optional accounts and cloud-saved progress
